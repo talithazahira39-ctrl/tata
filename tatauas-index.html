@@ -1,0 +1,838 @@
+Index.HTML
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <title>Nabi Muhammad Family Tree - Talitha</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Family Tree Nabi Muhammad SAW</h1>
+        <p>UAS Matematika Informatika &bull; Level 2</p>
+
+        <nav>
+            <button id="btn-input">Input Data</button>
+            <button id="btn-visual" class="active">Visualisasi Tree</button>
+            <button id="btn-panduan">Panduan</button>
+            <button id="btn-algoritma">Algoritma</button>
+   </nav>
+    </header>
+
+    <main>
+        <!-- Input Section -->
+        <section id="input">
+            <div class="card">
+                <h2>Input Anggota Keluarga</h2>
+                <p>Tambahkan node baru ke dalam struktur pohon keluarga.</p>
+                <br>
+                
+                <form id="familyForm">
+                    <label for="name">Nama Anggota</label>
+                    <input type="text" id="name" placeholder="Contoh: Halimah Sa'diyah" required />
+
+                    <label for="role">Peran (Role)</label>
+                    <input type="text" id="role" placeholder="Contoh: Ibu Susuan" required />
+
+                    <label for="parentSelect">Orang Tua (Parent Node)</label>
+                    <select id="parentSelect" required>
+                        <!-- Opsi akan diisi oleh JavaScript secara dinamis -->
+                    </select>
+                    
+                    <div class="note" style="margin-bottom: 15px; font-size: 0.9em; color: #666;">
+                        <em>*Pilih orang tua dari daftar yang sudah ada. Node baru akan muncul di bawahnya.</em>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Tambah Node</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Visualisasi Section -->
+        <section id="visual" class="active">
+            <div class="card">
+                <h2>Visualisasi Family Tree</h2>
+                <p style="margin-bottom: 20px;">Struktur hierarki silsilah keluarga (Level 2).</p>
+                
+                <!-- Tree Container -->
+                <div class="tree-container">
+                    <div class="tree" id="treeOutput">
+                        <!-- Tree akan dirender oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panduan -->
+        <section id="panduan">
+            <div class="card">
+                <h2>Panduan Aplikasi</h2>
+                <ol style="padding-left: 20px; line-height: 1.8;">
+                    <li>Buka menu <strong>Visualisasi Tree</strong> untuk melihat struktur keluarga Nabi Muhammad SAW.</li>
+                    <li>Buka menu <strong>Input Data</strong> untuk menambahkan anggota keluarga baru.</li>
+                    <li>Pilih siapa "Orang Tua" dari node yang ingin ditambahkan.</li>
+                    <li>Klik <strong>Tambah Node</strong> dan lihat perubahannya di Visualisasi.</li>
+                    <li>Pelajari logika pembentukan pohon di menu Algoritma dan Struktur Data.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Algoritma -->
+        <section id="algoritma">
+            <div class="card">
+                <h2>Algoritma</h2>
+                <p>Berikut adalah pseudocode dari fungsi render pohon rekursif yang digunakan:</p>
+                <br>
+                <pre>
+FUNCTION renderTree(node)
+ IF node is NULL
+    RETURN empty string
+  
+  INIT htmlString = "<li>"
+  
+  // Buat elemen kartu node
+  htmlString = htmlString + "<div class='tree-node'>"
+  htmlString = htmlString + node.name
+  htmlString = htmlString + "<span class='role'>" + node.role + "</span>"
+  htmlString = htmlString + "</div>"
+
+  // Cek apakah ada anak (children)
+  IF node.children has items
+    htmlString = htmlString + "<ul>"
+    FOR EACH child IN node.children
+      htmlString = htmlString + renderTree(child) // Rekursi
+    END FOR
+    htmlString = htmlString + "</ul>"
+  END IF
+
+  htmlString = htmlString + "</li>"
+  RETURN htmlString
+END FUNCTION
+                </pre>
+            </div>
+        </section>
+
+        <!-- Struktur Data -->
+        <section id="struktur">
+            <div class="card">
+                <h2>Representasi Struktur Data</h2>
+                <p>Struktur data yang digunakan adalah <strong>Tree (Pohon)</strong> dengan representasi JSON Object.</p>
+                <br>
+                <pre>
+const familyData = {
+  id: 1,
+  name: "Nabi Muhammad SAW",
+  role: "Anak",
+  children: [
+    {
+      id: 2,
+      name: "Abdullah",
+      role: "Ayah",
+      children: [
+        { 
+           id: 5,
+           name: "Abdul Muttalib", 
+           role: "Kakek",
+           children: [] 
+        }
+      ]
+    },
+    {
+      id: 3,
+      name: "Aminah binti Wahb",
+      role: "Ibu",
+      children: [
+        { id: 4, name: "Wahb", role: "Nenek (Ayah Ibu)", children: [] },
+        { id: 6, name: "Barrah", role: "Nenek (Ibu Ibu)", children: [] }
+      ]
+    }
+  ]
+};
+                </pre>
+                <p>Objek ini memiliki properti <code>children</code> yang merupakan array, memungkinkan struktur hierarki bertingkat (Depth > 1).</p>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about">
+            <div class="card">
+                <h2>About Developer</h2>
+                <div class="profile-section">
+                    <div>
+                        <div class="img-profil">🧑‍🎓</div>
+                    </div>
+                    <div class="info-list">
+                        <ul>
+                            <li><strong>Nama Mahasiswa :</strong> Talitha Zahira Dharmawan</li>
+                            <li><strong>NIM :</strong> 252505016</li>
+                            <li><strong>Kelas :</strong> Sistem Informasi</li>
+                            <li><strong>Level Challenge :</strong> Level 2 Interactive Tree</li>
+                            <li><strong>Tema :</strong> Soft Blue & Pastel Pink</li>
+                        </ul>
+                        
+                        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+                        
+                        <h4 style="margin-bottom:10px;">Info Dosen</h4>
+                        <ul>
+                            <li><strong>Dosen :</strong> Iin Sholihin, M.Kom</li>
+                            <li><strong>NIDN :</strong> 5943765666130312</li>
+                            <li>
+                                <strong>Link :</strong> 
+                                <a href="https://kangsolihin.web.id" target="_blank" style="color: var(--darker-blue);">Kang Solihin Personal Web</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>UAS Matematika Informatika © 2025 - Talitha Zahira Dharmawan</p>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+/* --- CSS VARIABLES & RESET (GIRLY BLUE THEME) --- */
+:root {
+    /* Warna Biru Cantik (Soft Blue) */
+    --primary-blue: #8FBFE0;
+    --dark-blue: #5D9CEC;
+    --darker-blue: #4A89DC;
+    
+    /* Warna Aksen Girly (Soft Pink & Lilac) */
+    --accent-pink: #FFB7B2;
+    --accent-lilac: #E0BBE4;
+    
+    /* Background & Text */
+    --bg-color: #F0F8FF; /* AliceBlue */
+    --card-bg: #FFFFFF;
+    --text-color: #555555;
+    --text-dark: #333333;
+    
+    /* Utils */
+    --shadow: 0 4px 15px rgba(93, 156, 236, 0.15);
+    --radius: 12px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+     background-image: radial-gradient(var(--primary-blue) 1px, transparent 1px);
+    background-size: 20px 20px; /* Pola titik-titik halus */
+    line-height: 1.6;
+}
+
+/* --- HEADER & NAV --- */
+header {
+    background: linear-gradient(135deg, var(--darker-blue), var(--primary-blue));
+    color: #fff;
+    padding: 30px 20px;
+    text-align: center;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+    box-shadow: 0 4px 20px rgba(93, 156, 236, 0.3);
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-weight: 700;
+    margin-bottom: 5px;
+    font-size: 1.8rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+header p {
+    font-weight: 300;
+    font-size: 0.95rem;
+    opacity: 0.9;
+    background: rgba(255,255,255,0.2);
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+nav button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+nav button:hover {
+    background: var(--accent-pink);
+    transform: translateY(-2px);
+    color: white;
+    box-shadow: 0 4px 10px rgba(255, 183, 178, 0.4);
+}
+
+nav button.active {
+    background: #fff;
+    color: var(--darker-blue);
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(255, 255, 255, 0.3);
+}
+
+/* --- MAIN LAYOUT --- */
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+    min-height: 60vh;
+}
+
+section {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- CARDS & CONTENT --- */
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid #eef;
+}
+
+h2 {
+    color: var(--darker-blue);
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--accent-lilac);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+h3 {
+    color: var(--text-dark);
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+/* --- FORMS --- */
+form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: var(--dark-blue);
+}
+
+form input, form select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 2px solid #eee;
+    border-radius: 8px;
+    font-family: inherit;
+    transition: border-color 0.3s;
+}
+
+form input:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    background: #fafcff;
+}
+
+button.btn-primary {
+    background: var(--dark-blue);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    width: 100%;
+    transition: 0.3s;
+}
+
+button.btn-primary:hover {
+     background: var(--darker-blue);
+    box-shadow: 0 5px 15px rgba(74, 137, 220, 0.3);
+}
+
+/* --- FAMILY TREE VISUALIZATION (CSS ONLY TREE) --- */
+.tree-container {
+    overflow-x: auto;
+    text-align: center;
+    padding: 40px 0;
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.02);
+}
+
+.tree ul {
+    padding-top: 20px; 
+    position: relative;
+    transition: all 0.5s;
+    display: flex;
+    justify-content: center;
+}
+
+.tree li {
+    float: left; 
+    text-align: center;
+    list-style-type: none;
+    position: relative;
+    padding: 20px 5px 0 5px;
+    transition: all 0.5s;
+}
+
+/* Garis penghubung */
+.tree li::before, .tree li::after {
+    content: '';
+    position: absolute; 
+    top: 0; 
+    right: 50%;
+    border-top: 2px solid var(--accent-pink);
+    width: 50%; 
+    height: 20px;
+}
+
+.tree li::after {
+    right: auto; 
+    left: 50%;
+    border-left: 2px solid var(--accent-pink);
+}
+
+.tree li:only-child::after, .tree li:only-child::before {
+    display: none;
+}
+
+.tree li:only-child { 
+    padding-top: 0;
+}
+
+.tree li:first-child::before, .tree li:last-child::after {
+    border: 0 none;
+}
+
+.tree li:last-child::before{
+    border-right: 2px solid var(--accent-pink);
+    border-radius: 0 5px 0 0;
+}
+
+.tree li:first-child::after{
+    border-radius: 5px 0 0 0;
+}
+
+.tree ul ul::before{
+    content: '';
+    position: absolute; 
+    top: 0; 
+    left: 50%;
+    border-left: 2px solid var(--accent-pink);
+    width: 0; 
+    height: 20px;
+}
+
+/* Node Styling */
+.tree-node {
+    border: 2px solid var(--primary-blue);
+    padding: 10px 15px;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    display: inline-block;
+    border-radius: 10px;
+    background: white;
+    transition: all 0.3s;
+    min-width: 120px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.tree-node:hover {
+    background: var(--primary-blue);
+    color: white;
+    border-color: var(--darker-blue);
+    transform: scale(1.05);
+    z-index: 10;
+}
+
+.tree-node .role {
+    display: block;
+    font-size: 0.75rem;
+    color: #888;
+    font-weight: 300;
+}
+
+.tree-node:hover .role {
+    color: rgba(255,255,255,0.8);
+}
+
+/* --- ABOUT PROFILE --- */
+.profile-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+}
+
+.img-profil {
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(135deg, var(--accent-lilac), var(--accent-pink));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    color: white;
+    box-shadow: 0 10px 20px rgba(224, 187, 228, 0.4);
+    margin: 0 auto;
+}
+
+.info-list ul {
+    list-style: none;
+}
+
+.info-list li {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #eee;
+}
+
+.info-list strong {
+    color: var(--darker-blue);
+}
+
+/* --- CODE BLOCKS --- */
+pre {
+    background: #2d2d2d;
+    color: #ccc;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+     font-family: 'Consolas', monospace;
+    font-size: 0.9rem;
+    border: 4px solid var(--accent-lilac);
+}
+
+/* --- TOAST NOTIFICATION --- */
+#toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.toast {
+    background: white;
+    color: var(--text-dark);
+    padding: 15px 25px;
+    margin-top: 10px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    border-left: 5px solid var(--accent-pink);
+    display: flex;
+    align-items: center;
+    animation: slideIn 0.3s ease, fadeOut 0.5s ease 2.5s forwards;
+    min-width: 250px;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; transform: translateY(10px); pointer-events: none; }
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-color);
+    font-size: 0.9rem;
+    margin-top: 40px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    header { border-radius: 0; }
+    nav button { width: 100%; }
+    .profile-section { flex-direction: column; text-align: center; }
+    .info-list { width: 100%; text-align: left; }
+}
+function showPage(pageId) {
+  const sections = document.querySelectorAll("main section");
+  const buttons = document.querySelectorAll("nav button");
+
+  sections.forEach((section) => section.classList.remove("active"));
+  buttons.forEach((btn) => btn.classList.remove("active"));
+
+  document.getElementById(pageId).classList.add("active");
+
+  const btn = Array.from(buttons).find((b) =>
+    b.textContent.toLowerCase().includes(pageId)
+  );
+  if (btn) btn.classList.add("active");
+}
+script.js
+/* --- 1. DATA STRUKTUR (INITIAL DATA LEVEL 2) --- */
+let familyData = {
+    id: 1,
+    name: "Nabi Muhammad SAW",
+    role: "Utama",
+    children: [
+        {
+            id: 2,
+            name: "Abdullah",
+            role: "Ayah",
+            children: [
+                { id: 5, name: "Abdul Muttalib", role: "Kakek (Ayah)", children: [] },
+                { id: 8, name: "Fatimah binti Amr", role: "Nenek (Ibu)", children: [] }
+            ]
+        },
+        {
+            id: 3,
+            name: "Aminah binti Wahb",
+            role: "Ibu",
+            children: [
+                { id: 4, name: "Wahb", role: "Kakek (Ayah Ibu)", children: [] },
+                { id: 6, name: "Barrah", role: "Nenek (Ibu Ibu)", children: [] }
+            ]
+        }
+    ]
+};
+
+/* --- 2. LOGIKA RENDER TREE --- */
+function renderTreeHTML(node) {
+    if (!node) return "";
+
+    let html = `<li>`;
+    html += `<div class="tree-node">
+                <strong>${node.name}</strong>
+                <span class="role">${node.role}</span>
+             </div>`;
+
+    if (node.children && node.children.length > 0) {
+        html += `<ul>`;
+        node.children.forEach(child => {
+            html += renderTreeHTML(child);
+        });
+        html += `</ul>`;
+    }
+
+    html += `</li>`;
+    return html;
+}
+
+function updateVisual() {
+    const treeContainer = document.getElementById("treeOutput");
+    treeContainer.innerHTML = `<ul>${renderTreeHTML(familyData)}</ul>`;
+}
+
+/* --- 3. LOGIKA FORM INPUT --- */
+function populateParentSelect() {
+    const select = document.getElementById("parentSelect");
+    select.innerHTML = '<option value="">-- Pilih Orang Tua --</option>';
+    
+    function addOptions(node) {
+        const option = document.createElement("option");
+        option.value = node.id;
+        option.textContent = `${node.name} (${node.role})`;
+        select.appendChild(option);
+
+        if (node.children) {
+            node.children.forEach(child => addOptions(child));
+        }
+    }
+    
+    addOptions(familyData);
+}
+
+document.getElementById("familyForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const role = document.getElementById("role").value;
+    const parentId = parseInt(document.getElementById("parentSelect").value);
+
+    if (!parentId) {
+        showToast("Harap pilih orang tua!", "error");
+        return;
+    }
+
+    function addChild(node) {
+        if (node.id === parentId) {
+            const newId = Date.now();
+            node.children.push({
+                id: newId,
+                name: name,
+                role: role,
+                children: []
+            });
+            return true;
+        }
+        if (node.children) {
+            for (let child of node.children) {
+                if (addChild(child)) return true;
+            }
+        }
+        return false;
+    }
+
+    const success = addChild(familyData);
+
+    if (success) {
+        showToast(`Berhasil menambahkan ${name}!`);
+        updateVisual();
+        populateParentSelect();
+        document.getElementById("familyForm").reset();
+    } else {
+        showToast("Gagal menambahkan node.", "error");
+    }
+});
+
+/* --- 4. NAVIGASI HALAMAN --- */
+function showPage(pageId) {
+    const sections = document.querySelectorAll("main section");
+    sections.forEach((section) => section.classList.remove("active"));
+
+    const buttons = document.querySelectorAll("nav button");
+    buttons.forEach((btn) => btn.classList.remove("active"));
+
+    const targetSection = document.getElementById(pageId);
+    if (targetSection) targetSection.classList.add("active");
+
+    const activeBtn = document.getElementById(`btn-${pageId}`);
+    if (activeBtn) activeBtn.classList.add("active");
+}
+
+/* --- 5. UTILITIES (TOAST) --- */
+function showToast(message, type = "success") {
+    const container = document.getElementById("toast-container");
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    
+    if(type === 'error') {
+        toast.style.borderLeftColor = '#ff6b6b';
+    }
+    
+    toast.innerText = message;
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        toast.remove();
+    }, 3000);
+}
+
+/* --- 6. DELETE NODE FUNCTIONALITY --- */
+function deleteNode(nodeId) {
+    function removeNode(node) {
+        if (node.children) {
+            const index = node.children.findIndex(child => child.id === nodeId);
+            if (index !== -1) {
+                const removedNode = node.children.splice(index, 1)[0];
+                showToast(`Berhasil menghapus ${removedNode.name}!`);
+                return true;
+            }
+            
+            for (let child of node.children) {
+                if (removeNode(child)) return true;
+            }
+        }
+        return false;
+    }
+
+    if (nodeId === familyData.id) {
+        showToast("Tidak bisa menghapus root node!", "error");
+        return false;
+    }
+
+    const success = removeNode(familyData);
+    if (success) {
+        updateVisual();
+        populateParentSelect();
+    } else {
+        showToast("Node tidak ditemukan!", "error");
+    }
+}
+
+/* --- 7. EDIT NODE FUNCTIONALITY --- */
+function editNode(nodeId) {
+    function findNode(node, targetId) {
+        if (node.id === targetId) return node;
+        if (node.children) {
+            for (let child of node.children) {
+                const found = findNode(child, targetId);
+                if (found) return found;
+            }
+        }
+        return null;
+    }
+
+    const node = findNode(familyData, nodeId);
+    if (!node) {
+        showToast("Node tidak ditemukan!", "error");
+        return;
+    }
+
+    const newName = prompt("Masukkan nama baru:", node.name);
+    if (newName === null || newName.trim() === "") return;
+
+    const newRole = prompt("Masukkan peran baru:", node.role);
+    if (newRole === null || newRole.trim() === "") return;
+
+    node.name = newName.trim();
+    node.role = newRole.trim();
+    
+    showToast(`Berhasil mengedit ${node.name}!`);
+    updateVisual();
+    populateParentSelect();
+}
+
+/* --- INIT --- */
+window.onload = function() {
+    updateVisual();
+    populateParentSelect();
+    
+    // Menambahkan event listener untuk semua tombol nav
+    document.querySelectorAll('nav button').forEach(button => {
+        button.addEventListener('click', function() {
+            const pageId = this.id.replace('btn-', '');
+            showPage(pageId);
+        });
+    });
+};
